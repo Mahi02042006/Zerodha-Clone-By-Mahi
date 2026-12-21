@@ -802,14 +802,23 @@ const uri = process.env.MONGO_URL;
 // MIDDLEWARE
 // ==========================================
 
+const allowedOrigins = [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    process.env.FRONTEND_URL,
+    process.env.DASHBOARD_URL,
+].filter(Boolean);
+
 app.use(cors({
-    origin: [
-        "http://localhost:3000",
-        "http://localhost:3001"
-    ],
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
 }));
-
 app.use(express.json());
 app.use(cookieParser());
 
@@ -841,7 +850,11 @@ const authenticateToken = (req, res, next) => {
         });
     }
 };
-
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "Zerodha Clone API is running!"
+    });
+});
 // ==========================================
 // SIGNUP API
 // ==========================================
@@ -972,8 +985,8 @@ app.post("/api/auth/login", async (req, res) => {
 
         res.cookie("token", token, {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 24 * 60 * 60 * 1000
         });
 
@@ -1035,8 +1048,8 @@ app.get("/api/auth/me", authenticateToken, async (req, res) => {
 app.post("/api/auth/logout", (req, res) => {
     res.clearCookie("token", {
         httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     });
 
     return res.status(200).json({
@@ -1173,8 +1186,6 @@ app.post("/newOrder", authenticateToken, async (req, res) => {
             price: sellingPrice,
             mode,
         });
-
-        await newOrder.save();
 
         await newOrder.save();
 
