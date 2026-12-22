@@ -55,6 +55,7 @@ function Hero() {
 
                             <li>
                                 <a
+                                    /*eslint-disable-next-line jsx-a11y/anchor-is-valid*/
                                     href="#"
                                     className="text-white"
                                     style={{ whiteSpace: "nowrap" }}

@@ -38,6 +38,7 @@
     ]
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^8.0.0"
+    "@testing-library/jest-dom": "^8.0.0",
+    "webpack": "^5.88.2"
   }
 }
