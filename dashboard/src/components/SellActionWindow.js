@@ -21,7 +21,7 @@
 //             }
 
 //             const response = await axios.post(
-//                 "http://https://zerodha-clone-by-mahi.onrender.com/newOrder",
+//                 "https://zerodha-clone-by-mahi.onrender.com/newOrder",
 //                 {
 //                     name: uid,
 //                     qty: Number(stockQuantity),
@@ -123,7 +123,7 @@ const SellActionWindow = ({ uid }) => {
             setLoading(true);
 
             const response = await axios.post(
-                "http://https://zerodha-clone-by-mahi.onrender.com/newOrder",
+                "https://zerodha-clone-by-mahi.onrender.com/newOrder",
                 {
                     name: uid,
                     qty: Number(stockQuantity),

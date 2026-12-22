@@ -114,7 +114,7 @@
 //     const navigate = useNavigate();
 
 //     useEffect(() => {
-//         axios.get("http://https://zerodha-clone-by-mahi.onrender.com/api/auth/me", {
+//         axios.get("https://zerodha-clone-by-mahi.onrender.com/api/auth/me", {
 //             withCredentials: true
 //         })
 //         .then((res) => {
@@ -137,7 +137,7 @@
 //     const handleLogout = async () => {
 //         try {
 //             await axios.post(
-//                 "http://https://zerodha-clone-by-mahi.onrender.com/api/auth/logout",
+//                 "https://zerodha-clone-by-mahi.onrender.com/api/auth/logout",
 //                 {},
 //                 { withCredentials: true }
 //             );
@@ -281,7 +281,7 @@ const Menu = () => {
         const fetchUser = async () => {
             try {
                 const res = await axios.get(
-                    "http://https://zerodha-clone-by-mahi.onrender.com/api/auth/me",
+                    "https://zerodha-clone-by-mahi.onrender.com/api/auth/me",
                     { withCredentials: true }
                 );
 
@@ -312,7 +312,7 @@ const Menu = () => {
     const handleLogout = async () => {
         try {
             await axios.post(
-                "http://https://zerodha-clone-by-mahi.onrender.com/api/auth/logout",
+                "https://zerodha-clone-by-mahi.onrender.com/api/auth/logout",
                 {},
                 { withCredentials: true }
             );
@@ -320,7 +320,7 @@ const Menu = () => {
             setUser(null);
             setIsProfileDropdownOpen(false);
 
-            window.location.href = "http://localhost:3001/signup";
+            window.location.href = "https://zerodha-clone-by-mahi.vercel.app/signup";
         } catch (error) {
             console.error(
                 "Logout error:",
@@ -476,7 +476,7 @@ const Menu = () => {
                                 <button
                                     className="logout-btn"
                                     onClick={() => {
-                                        window.location.href = "http://localhost:3001/signup";
+                                        window.location.href = "https://zerodha-clone-by-mahi.vercel.app/signup";
                                     }}
                                 >
                                     Login

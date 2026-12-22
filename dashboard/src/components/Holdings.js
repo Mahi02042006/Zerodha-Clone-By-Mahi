@@ -2,11 +2,11 @@
 // import axios from "axios";
 // import '../index.css';
 // import { VerticalGraph } from './VerticalGraph';
-// axios.get("http://https://zerodha-clone-by-mahi.onrender.com/allHoldings")
+// axios.get("https://zerodha-clone-by-mahi.onrender.com/allHoldings")
 // const Holdings = () => {
 //     const [allHoldings, setAllHoldings] = useState([]);
 //     useEffect(() => {
-//         axios.get("http://https://zerodha-clone-by-mahi.onrender.com/allHoldings").then((res)=>{
+//         axios.get("https://zerodha-clone-by-mahi.onrender.com/allHoldings").then((res)=>{
 //             console.log(res.data);
 //             setAllHoldings(res.data);
 //         })
@@ -107,7 +107,7 @@ const Holdings = () => {
     const [allHoldings, setAllHoldings] = useState([]);
 
     useEffect(() => {
-        axios.get("http://https://zerodha-clone-by-mahi.onrender.com/allHoldings", {
+        axios.get("https://zerodha-clone-by-mahi.onrender.com/allHoldings", {
             withCredentials: true
         })
         .then((res) => {

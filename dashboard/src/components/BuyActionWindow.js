@@ -12,7 +12,7 @@
 // //   const [stockPrice, setStockPrice] = useState(0.0);
 
 // //   const handleBuyClick = () => {
-// //     axios.post("http://https://zerodha-clone-by-mahi.onrender.com/newOrder", {
+// //     axios.post("https://zerodha-clone-by-mahi.onrender.com/newOrder", {
 // //       name: uid,
 // //       qty: stockQuantity,
 // //       price: stockPrice,
@@ -88,7 +88,7 @@
 
 //   const handleBuyClick = async () => {
 //     try {
-//       const response = await axios.post("http://https://zerodha-clone-by-mahi.onrender.com/newOrder", {
+//       const response = await axios.post("https://zerodha-clone-by-mahi.onrender.com/newOrder", {
 //         name: uid,
 //         qty: stockQuantity,
 //         price: stockPrice,
@@ -172,7 +172,7 @@ const BuyActionWindow = ({ uid }) => {
   const handleBuyClick = async () => {
     try {
       const response = await axios.post(
-        "http://https://zerodha-clone-by-mahi.onrender.com/newOrder",
+        "https://zerodha-clone-by-mahi.onrender.com/newOrder",
         {
           name: uid,
           qty: stockQuantity,

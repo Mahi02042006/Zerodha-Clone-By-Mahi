@@ -12,7 +12,7 @@ const Orders = () => {
         const fetchOrders = async () => {
             try {
                 const res = await axios.get(
-                    "http://https://zerodha-clone-by-mahi.onrender.com/allOrders",
+                    "https://zerodha-clone-by-mahi.onrender.com/allOrders",
                     { withCredentials: true }
                 );
 
