@@ -82,7 +82,7 @@ function LeftSection({
 
                         <a href={appStore} style={{ marginLeft: "50px" }}>
                             <img
-                                src={`${process.env.PUBLIC_URL}/media/images/appStoreBadge.svg`}
+                                src={`${process.env.PUBLIC_URL}/media/images/appstoreBadge.svg`}
                                 alt="Download on the App Store"
                                 className="img-fluid"
                             />

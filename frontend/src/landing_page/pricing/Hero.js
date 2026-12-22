@@ -59,7 +59,7 @@ function Hero() {
 
                 <div className='col-lg-4 col-sm-12 mt-3 p-4'>
                     <img
-                        src={`${process.env.PUBLIC_URL}/media/images/IntradayTrades.svg`}
+                        src={`${process.env.PUBLIC_URL}/media/images/intradayTrades.svg`}
                         className="img-fluid"
                         alt="Intraday and F&O trades"
                     />
