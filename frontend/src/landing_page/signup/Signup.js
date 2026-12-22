@@ -43,8 +43,8 @@ function SignUp() {
             );
 
             if (isLogin && response.status === 200) {
-                // Login successful: open dashboard
-                window.location.href = "http://localhost:3000";
+                // Login successful: open deployed dashboard
+                window.location.href = "https://zerodha-clone-by-mahi-9wty.vercel.app/";
             }
 
             if (!isLogin && response.status === 201) {
