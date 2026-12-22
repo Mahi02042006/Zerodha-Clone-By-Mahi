@@ -1,0 +1,175 @@
+
+.apps-page {
+    padding: 30px;
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+.apps-header {
+    margin-bottom: 30px;
+}
+
+.apps-header h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.apps-header p {
+    color: #9b9b9b;
+    font-size: 14px;
+}
+
+.calculator-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.calculator-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calculator-heading h3 {
+    font-size: 19px;
+}
+
+.calculator-heading span {
+    background: #e8f3ff;
+    color: #387ed1;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 22px;
+}
+
+.calculator-card > p {
+    color: #999;
+    font-size: 13px;
+    margin: 10px 0 25px;
+}
+
+.calculator-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.calculator-inputs label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.calculator-inputs input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+.calculator-inputs input:focus {
+    border-color: #387ed1;
+}
+
+.calculate-btn {
+    margin-top: 22px;
+    background: #387ed1;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.calculate-btn:hover {
+    background: #2868b2;
+}
+
+.profit-result {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #f7f7f7;
+}
+
+.profit-result h4 {
+    font-size: 14px;
+}
+
+.profit-result h2 {
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.profit {
+    color: #26a69a;
+}
+
+.loss {
+    color: #df514c;
+}
+
+.available-apps-heading {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.app-card {
+    border: 1px solid #e5e5e5;
+    padding: 22px;
+    border-radius: 9px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.app-card:hover {
+    border-color: #387ed1;
+    transform: translateY(-3px);
+}
+
+.app-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.app-card h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.app-card p {
+    font-size: 13px;
+    color: #999;
+}
+
+.app-explore {
+    display: inline-block;
+    color: #387ed1;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .calculator-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .apps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .apps-page {
+        padding: 18px;
+    }
+}
