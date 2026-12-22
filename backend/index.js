@@ -802,25 +802,36 @@ const uri = process.env.MONGO_URL;
 // MIDDLEWARE
 // ==========================================
 
+
 const allowedOrigins = [
     "http://localhost:3000",
     "http://localhost:3001",
+    "https://zerodha-clone-by-mahi.vercel.app",
+    "https://zerodha-clone-by-mahi-9wty.vercel.app",
     process.env.FRONTEND_URL,
     process.env.DASHBOARD_URL,
-].filter(Boolean);
+]
+    .filter(Boolean)
+    .map(origin => origin.trim().replace(/\/$/, ""));
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        console.log("Incoming Origin:", origin);
+        console.log("Allowed Origins:", allowedOrigins);
+
+        if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
             return callback(null, true);
         }
 
+        console.log("Blocked Origin:", origin);
         return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
 }));
+
 app.use(express.json());
 app.use(cookieParser());
+
 
 // ==========================================
 // AUTHENTICATION MIDDLEWARE
@@ -940,6 +951,74 @@ app.post("/api/auth/signup", async (req, res) => {
 // LOGIN API
 // ==========================================
 
+// app.post("/api/auth/login", async (req, res) => {
+//     try {
+//         const { email, password } = req.body;
+
+//         if (!email || !password) {
+//             return res.status(400).json({
+//                 message: "Email and password are required."
+//             });
+//         }
+
+//         const normalizedEmail = email.trim().toLowerCase();
+
+//         const user = await UserModel.findOne({
+//             email: normalizedEmail
+//         });
+
+//         if (!user) {
+//             return res.status(401).json({
+//                 message: "Invalid email or password."
+//             });
+//         }
+
+//         const isPasswordValid = await bcrypt.compare(
+//             password,
+//             user.password
+//         );
+
+//         if (!isPasswordValid) {
+//             return res.status(401).json({
+//                 message: "Invalid email or password."
+//             });
+//         }
+
+//         if (!process.env.JWT_SECRET) {
+//             throw new Error("JWT_SECRET is missing from .env");
+//         }
+
+//         const token = jwt.sign(
+//             { userId: user._id },
+//             process.env.JWT_SECRET,
+//             { expiresIn: "1d" }
+//         );
+
+//         res.cookie("token", token, {
+//             httpOnly: true,
+//             secure: process.env.NODE_ENV === "production",
+//             sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+//             maxAge: 24 * 60 * 60 * 1000
+//         });
+
+//         return res.status(200).json({
+//             message: "Login successful!",
+//             user: {
+//                 id: user._id,
+//                 name: user.name,
+//                 email: user.email
+//             }
+//         });
+
+//     } catch (error) {
+//         console.error("Login error:", error);
+
+//         return res.status(500).json({
+//             message: "Unable to login. Please try again."
+//         });
+//     }
+// });
+
 app.post("/api/auth/login", async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -985,8 +1064,9 @@ app.post("/api/auth/login", async (req, res) => {
 
         res.cookie("token", token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+            secure: true,
+            sameSite: "none",
+            path: "/",
             maxAge: 24 * 60 * 60 * 1000
         });
 
@@ -1045,11 +1125,24 @@ app.get("/api/auth/me", authenticateToken, async (req, res) => {
 // LOGOUT API
 // ==========================================
 
+// app.post("/api/auth/logout", (req, res) => {
+//     res.clearCookie("token", {
+//         httpOnly: true,
+//         secure: process.env.NODE_ENV === "production",
+//         sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+//     });
+
+//     return res.status(200).json({
+//         message: "Logged out successfully."
+//     });
+// });
+
 app.post("/api/auth/logout", (req, res) => {
     res.clearCookie("token", {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        secure: true,
+        sameSite: "none",
+        path: "/"
     });
 
     return res.status(200).json({
