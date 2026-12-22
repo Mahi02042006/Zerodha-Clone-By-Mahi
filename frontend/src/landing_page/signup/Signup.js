@@ -33,8 +33,8 @@ function SignUp() {
 
         try {
             const endpoint = isLogin
-                ? "http://https://zerodha-clone-by-mahi.onrender.com/api/auth/login"
-                : "http://https://zerodha-clone-by-mahi.onrender.com/api/auth/signup";
+                ? "https://zerodha-clone-by-mahi.onrender.com/api/auth/login"
+                : "https://zerodha-clone-by-mahi.onrender.com/api/auth/signup";
 
             const response = await axios.post(
                 endpoint,
