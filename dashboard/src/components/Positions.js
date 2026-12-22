@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect } from 'react';
+import React from 'react';
 import { positions } from '../data/data';
 
 const Positions = () => {
